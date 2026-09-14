@@ -39,6 +39,8 @@ func (o overlayWhiteoutConverter) ConvertWrite(hdr *tar.Header, path string, fi 
 		hdr.Mode = 0
 		hdr.Typeflag = tar.TypeReg
 		hdr.Size = 0
+		hdr.Uid = 0
+		hdr.Gid = 0
 	}
 
 	if fi.Mode()&os.ModeDir != 0 {
